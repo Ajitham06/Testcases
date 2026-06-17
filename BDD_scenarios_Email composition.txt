@@ -1,0 +1,84 @@
+Feature : Gmail compose function and send				
+				
+Scenario : Verification of UI elements and contents of Gmail Compose window				
+#TC01:Verify that compose window is getting opened on clicking 'Compose' button				
+#TC02:Verify the UI elements and contents of Compose window				
+Given User login to Gmail web application				
+When User clicks on Compose button				
+Then Verify the compose window opens successfully with title 'New message" 				
+Then Verify the elements Recipient fields, subject field, Email body,fomrat options. Attach options are available in the compose window				
+				
+Scenario : Verify the Email draft and compose functionality				
+#TC03: Verify that user can add the recipient details in To,cc and Bcc sections				
+#TC04: Verify that user can enter the Subject as "Incubyte" and email body as " QA test for Incubyte"				
+#TC05:Verify that mail is saved as draft on entering the data				
+Given Compose window is opened				
+When User clicks on To field				
+And Enter mail address <To_ID1>				
+And User clicks on CC field				
+And Enter mail address <CC_ID1>				
+And User clicks on Bcc field				
+And Enter mail address <Bcc_ID1>				
+Then Verify the recipient details				
+And User clicks on Subject field				
+And Enter subject line <subject>				
+And User clicks on Email body				
+And Enter email body <Email body>				
+Then verify the entered data is saved as draft				
+Examples				
+|To_ID1|            |CC_ID1|            |Bcc_ID1|            |subject|  |Email body|				
+|test_To@gmail.com| |test_CC@gmail.com| |test_Bcc@gmail.com| |Incubyte| | QA test for Incubyte|				
+				
+Scenario : Verify sending an email with attachments and links 				
+#TC06: Verify that on clicking "Send button" with valid recipient details ,drafted mail is moved to "Sent" folder				
+#TC17: Verify that user can add any type of attachments while sending an email				
+#TC18: Verify that there is no character limit to the email body				
+#TC19: Verify all the text formatting options available for the email body in the compose window				
+#TC20: Verify composing an email with inserting links, links from drive,emojis,photo and signature, toggling confidential mode				
+#TC26:Verify that user cannot perform text formatting in the subject line				
+Given Compose window is opened				
+When User enters mail addresses in recipient fields <To_ID1> <CC_ID1> <Bcc_ID1>				
+And User adds attachments <pdf> <doc> <img>				
+Then Verify that user can add any type of attachments				
+And User enters data in email body <Email body>				
+Then Verify that there is no character limit to the email body				
+And User performs text formatting on the email body				
+Then Verify that text formatting options are supported in the email body				
+And User enters data in subject line <subject>				
+Then Verify that text formatting techniques are not applicable on subject line				
+And User inserts links, photo and signature  <Photo> <Signature>				
+Then Verify that user can compose emails with inserting options				
+And User clicks on Send button				
+And User opens sent folder				
+Then Verify that drafted mail is moved to Sent folder				
+Examples				
+|To_ID1|            |CC_ID1|            |Bcc_ID1|            |subject|  |Email body|				 |pdf| |doc| |img| |photo| |signature|
+|test_To@gmail.com| |test_CC@gmail.com| |test_Bcc@gmail.com| |Incubyte| | QA test for Incubyte.....| test1.pdf| |test2.doc| test3.img| |image.jpg| Thanks and Regards |				
+				
+				
+Scenario : Verify the error popups during email sending				
+#TC23:Verify that appropriate error is getting displayed on sending an email with invalid address in "To","cc" or "Bcc" fields				
+#TC24:Verify that email cannot be composed leaving all three recipient fields empty				
+#TC27: Verify that subject line cannot have character count exceeding 998 				
+Given Compose window is opened				
+When User enters invalid email address in To field <Invalid_To>				
+And User clicks on Send button				
+Then Verify the error popup and message				
+And User removes data from To field				
+And User enters invalid email address in CC field <Invalid_CC>				
+And User clicks on Send button				
+Then Verify the error popup and message				
+And User removes data from CC field				
+And User enters invalid email address in Bcc field <Invalid_Bcc>				
+And User clicks on Send button				
+Then Verify the error popup and message				
+And User removes data from Bcc field				
+And User clicks on Send button				
+#checking the error message when all recipient fields are empty and user initiate a send request				
+Then Verify the mandatory recipient field error popup				
+And User enters mail addresses in recipient fields <To_ID1> <CC_ID1> <Bcc_ID1> 				
+And User enters more than 998 characters in subject line <limit_exceed>				
+Then Verify that subject line cannot have character count exceeding 998 				
+Examples 				
+|Invalid_To| |Invalid_CC| |Invalid_Bcc| |To_ID1|            |CC_ID1|            |Bcc_ID1|            |limit_exceed|				
+|invalid@@@| |Num123|     |&*@o|        |test_To@gmail.com| |test_CC@gmail.com| |test_Bcc@gmail.com| |test.......1000|				
